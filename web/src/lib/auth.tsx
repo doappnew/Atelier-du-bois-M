@@ -1,13 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { apiAuth, type Me } from "./api";
-import { API_URL, loginWithPi } from "./pi";
+import { loginWithPi } from "./pi";
 import { resolveIncomplete } from "./pay";
 
 interface AuthValue {
   token: string | null;
   me: Me | null;
   login: () => Promise<void>;
-  devLogin: (code: string) => Promise<void>;
   logout: () => void;
 }
 
@@ -56,16 +55,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const r = await loginWithPi();
       save(r.token);
       void resolveIncomplete(r.token);
-    },
-    devLogin: async (code: string) => {
-      const res = await fetch(`${API_URL}/api/dev/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code }),
-      });
-      const body = (await res.json().catch(() => ({}))) as { token?: string; error?: string };
-      if (!res.ok || !body.token) throw new Error(body.error ?? "Accès refusé");
-      save(body.token);
     },
     logout,
   };

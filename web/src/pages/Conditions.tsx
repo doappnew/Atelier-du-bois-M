@@ -54,7 +54,6 @@ export default function Conditions() {
       <h2 className={h2}>6. Paiements en Pi</h2>
       <ul className={ul}>
         <li>Les paiements passent par le portefeuille Pi et sont confirmés par la blockchain Pi.</li>
-        <li><strong>Phase de test</strong> : tant que l'application indique « Pi Testnet », les paiements ont lieu sur le réseau de test, ils n'ont pas de valeur réelle, et un montant maximal par paiement s'applique.</li>
         <li>Une transaction confirmée sur la blockchain ne peut pas être annulée techniquement ; un éventuel remboursement relève d'un accord avec l'éditeur.</li>
         <li>La valeur du Pi peut varier. Nous ne garantissons aucune valeur de change.</li>
       </ul>

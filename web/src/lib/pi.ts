@@ -34,7 +34,7 @@ declare global {
 export const API_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? "";
 // `sandbox` n'est envoyé que si VITE_PI_SANDBOX vaut exactement "true".
 const SANDBOX = import.meta.env.VITE_PI_SANDBOX === "true";
-export const PI_NETWORK_LABEL = (import.meta.env.VITE_PI_NETWORK as string | undefined) ?? "Pi Testnet";
+export const PI_NETWORK_LABEL = (import.meta.env.VITE_PI_NETWORK as string | undefined) ?? "Pi Network";
 
 export const isPiBrowser = () => typeof window !== "undefined" && !!window.Pi;
 

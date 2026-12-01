@@ -26,9 +26,6 @@ export default function AdminHome() {
           </div>
         ))}
       </div>
-      <Link to="/admin/tests" className="mt-3 block rounded-xl border border-pierre-300 bg-white p-4 text-sm">
-        Tests Testnet : pionniers, paiements de test, clôture →
-      </Link>
     </div>
   );
 }

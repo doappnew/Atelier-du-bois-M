@@ -90,7 +90,6 @@ export function createFakeDb() {
     payment: table("payments", () => ({ status: "CREATED", piPaymentId: null, txid: null })),
     quoteRequest: table("quotes"),
     piTransaction: table("logs"),
-    testnetPayout: table("payouts", () => ({ status: "PENDING", piPaymentId: null, txid: null, createdAt: new Date() }), "userId"),
     appSetting: table("settings", () => ({}), "key"),
     notification: table("notifications"),
   };
