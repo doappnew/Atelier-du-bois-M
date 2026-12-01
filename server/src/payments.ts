@@ -75,7 +75,7 @@ const prepareSchema = z.discriminatedUnion("kind", [
 
 function checkCap(amount: Prisma.Decimal) {
   if (amount.gt(config.PI_MAX_PAYMENT)) {
-    throw new HttpError(409, `Montant maximal autorisé pendant la phase de test : ${config.PI_MAX_PAYMENT} Pi.`);
+    throw new HttpError(409, `Montant maximal autorisé : ${config.PI_MAX_PAYMENT} Pi.`);
   }
 }
 

@@ -237,15 +237,6 @@ export function receiptPdf(r: ReceiptPdfData) {
       ]);
     }
     block(doc, "Transaction Pi", [["Identifiant (txid)", r.txid ?? "-"]]);
-    if (/test/i.test(config.PI_NETWORK_LABEL)) {
-      doc.moveDown(0.8);
-      doc.fillColor(GREY).font("Helvetica-Oblique").fontSize(8).text(
-        "Paiement effectué sur le réseau de test (Testnet) : il n'a pas de valeur réelle.",
-        48,
-        doc.y,
-        { width: 499 },
-      );
-    }
     footer(doc);
   });
 }

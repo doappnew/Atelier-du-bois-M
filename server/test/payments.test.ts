@@ -100,7 +100,7 @@ describe("prepare", () => {
     state.t.products[0].pricePi = new Decimal("20");
     const r = await prepareOrder();
     expect(r.status).toBe(409);
-    expect(r.body.error).toBe("Montant maximal autorisé pendant la phase de test : 10 Pi.");
+    expect(r.body.error).toBe("Montant maximal autorisé : 10 Pi.");
     expect(state.t.payments).toHaveLength(0);
   });
 
